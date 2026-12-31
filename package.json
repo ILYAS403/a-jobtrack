@@ -1,0 +1,9 @@
+{
+  "name": "ai-developer-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local AI developer agent for Windows",
+  "scripts": {
+    "backend:start": "./backend/mvnw spring-boot:run"
+  }
+}

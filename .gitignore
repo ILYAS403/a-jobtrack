@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Angular build output
+desktop/angular-app/dist/
+desktop/angular-app/.angular/
+
+# Electron build output
+desktop/electron/dist/
+desktop/electron/out/
+
+# Java / Maven
+backend/target/
+backend/data/
+*.class
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+OPENAI_API_KEY
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store
