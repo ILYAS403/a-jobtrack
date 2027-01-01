@@ -69,12 +69,12 @@ API REST Spring Boot ───── OAuth 2.0 ───── Gmail API
 ### Organisation du backend
 
 - `controller` expose les routes HTTP.
-- `service` contient l’import Gmail, l’extraction et la logique métier.
+- `GmailMessageService` récupère et décode les messages Gmail, `GmailApplicationEmailParser` extrait les informations, et `GmailImportService` enregistre ou met à jour les données.
 - `repository` communique avec PostgreSQL via Spring Data JPA.
 - `entity` décrit les données persistées.
 - `dto` décrit les objets échangés avec l’API.
 - `enums` contient les statuts de candidature et les types de message.
-- `config` regroupe la sécurité OAuth et les adaptations de contraintes de statut.
+- `config` regroupe la configuration de la sécurité OAuth.
 
 ### Organisation du frontend
 
@@ -97,30 +97,13 @@ Les statuts sont déterminés par des expressions et des règles explicites. Un 
 
 ## Confidentialité et accès Gmail
 
-La connexion utilise le scope Gmail `gmail.readonly`. L’application demande donc un accès de lecture aux messages, pas l’autorisation d’envoyer ou de supprimer des mails. Le backend récupère le corps des messages pour en extraire les informations ; l’import actuel enregistre l’identifiant Gmail, le sujet, l’expéditeur, la date et le type de message, mais n’enregistre pas le corps complet.
+La connexion utilise le scope Gmail `gmail.readonly`. L’application demande donc un accès de lecture aux messages, pas l’autorisation d’envoyer ou de supprimer des mails. Le backend récupère le corps décodé des messages pour en extraire les informations et l’enregistre dans `extracted_content`, avec l’identifiant Gmail, le sujet, l’expéditeur, la date et le type de message.
 
 L’analyse actuelle est exécutée par le backend avec des règles Java. Le texte des mails n’est pas envoyé à un service d’IA.
 
 ## Captures d’écran
 
-Les captures seront ajoutées ici plus tard. Pour présenter le projet, ajoute idéalement ces images dans `docs/images/` :
-
-```text
-docs/images/
-├── ajobtrack-logo.png
-├── tableau-candidatures.png
-├── connexion-gmail.png
-├── import-candidatures.png
-└── filtres-et-statuts.png
-```
-
-1. `ajobtrack-logo.png` : le logo et le nom de l’application.
-2. `tableau-candidatures.png` : la page principale avec quelques candidatures d’exemple.
-3. `connexion-gmail.png` : l’état de la connexion Gmail dans l’application.
-4. `import-candidatures.png` : le résultat d’un import réussi.
-5. `filtres-et-statuts.png` : la recherche ou le filtre par statut, avec les statuts visibles.
-
-Tu pourras ensuite afficher une image avec une syntaxe Markdown comme `![Tableau des candidatures](docs/images/tableau-candidatures.png)`. Pense à masquer les adresses email, les informations personnelles et le contenu privé des messages avant de prendre les captures.
+![alt text](Acceuil.png)
 
 ## Prérequis
 
@@ -204,7 +187,7 @@ Cette fonction n’est **pas encore développée**. Avec un service d’IA exter
 - Rendre la période et le nombre de mails configurables depuis l’interface.
 - Ajouter une page de détail pour consulter les messages liés à une candidature.
 - Ajouter une correction manuelle des informations et statuts mal détectés.
-- Améliorer la reconnaissance des entreprises, des postes et des formulations multilingues.
+- Améliorer la reconnaissance des entreprises, des postes et des formulations multilingues a.
 - Protéger les routes de données par utilisateur et isoler les candidatures de chaque compte.
 - Chiffrer et gérer de façon sécurisée les jetons OAuth si leur persistance est ajoutée.
 - Ajouter des tests unitaires et d’intégration pour l’extraction, les statuts et l’API.
