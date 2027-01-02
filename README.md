@@ -10,7 +10,7 @@ Le projet est composé de trois parties :
 - **Backend** : API REST développée avec Java et Spring Boot.
 - **Base de données** : PostgreSQL pour conserver les candidatures et les métadonnées des messages traités.
 
-Le nom du projet annonce une évolution possible avec l’IA. À ce jour, l’analyse des mails repose sur des règles Java ; aucune IA n’est encore intégrée.
+
 
 ## Fonctionnalités disponibles
 
@@ -69,7 +69,7 @@ API REST Spring Boot ───── OAuth 2.0 ───── Gmail API
 ### Organisation du backend
 
 - `controller` expose les routes HTTP.
-- `GmailMessageService` récupère et décode les messages Gmail, `GmailApplicationEmailParser` extrait les informations, et `GmailImportService` enregistre ou met à jour les données.
+- `GmailMessageService` récupère et décode les messages Gmail, `GmailApplicationEmailParser` repère les messages liés à une candidature, `ApplicationDetailsExtractor` extrait leurs informations, et `GmailImportService` enregistre ou met à jour les données.
 - `repository` communique avec PostgreSQL via Spring Data JPA.
 - `entity` décrit les données persistées.
 - `dto` décrit les objets échangés avec l’API.
