@@ -7,4 +7,4 @@ import { ApplicationListPage } from './pages/application-list-page/application-l
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {}
+export class AppComponent {}
